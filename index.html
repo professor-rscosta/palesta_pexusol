@@ -268,45 +268,141 @@
 <!-- ════════════════════════════════
      03 · SOBRE O AUTOR
 ════════════════════════════════ -->
-<div class="slide" id="s03" style="background:var(--bg)">
-  <div class="top-bar" style="background:var(--blue)"></div>
-  <div class="wrap sm" style="position:relative;z-index:2">
-    <div class="eyebrow blue">👨‍💻 Sobre o Autor</div>
-    <h2 class="head" style="margin-bottom:20px">Quem <span class="em-green">elaborou</span> este curso?</h2>
-    <div class="pcard" style="margin-bottom:20px;align-items:flex-start">
-      <!-- Ramon photo with gradient ring -->
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px">
-        <div style="position:relative;width:110px;height:110px">
+<div class="slide" id="s03" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+  <div class="wrap" style="position:relative;z-index:2;max-width:1020px">
+
+    <!-- HEADER -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px">
+      <div class="eyebrow blue" style="margin-bottom:0">👨‍💻 Sobre o Autor</div>
+    </div>
+    <h2 class="head" style="margin-bottom:18px;font-size:clamp(20px,2.5vw,32px)">
+      Quem <span class="em-green">elaborou</span> este curso?
+    </h2>
+
+    <!-- MAIN GRID -->
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start">
+
+      <!-- LEFT — FOTO + NOME -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;min-width:140px">
+        <!-- Photo ring -->
+        <div style="position:relative;width:120px;height:120px">
           <div style="position:absolute;inset:-5px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#0D9488);padding:3px">
-            <div style="width:100%;height:100%;border-radius:50%;background:var(--white)"></div>
+            <div style="width:100%;height:100%;border-radius:50%;background:var(--bg)"></div>
           </div>
           <img src="perfil_ramon.png"
             style="position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;object-position:top center" alt="Prof. Ramon Santos Costa"/>
         </div>
-      </div>
-      <div style="flex:1">
-        <h3>Prof. Me. Ramon Santos Costa</h3>
-        <div class="role">✍️ Autor do Curso · 2026</div>
-        <p>Mestre pela <strong>UESC</strong>, licenciado pelo <strong>IFBA</strong> e especialista em diversas áreas tecnológicas e educacionais. Profissional com mais de <strong>15 anos de experiência</strong> em Educação e Tecnologia, com atuação em formação profissional, inovação e inclusão digital em territórios.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
-          <span class="pill blue">SENAI</span><span class="pill blue">UESC</span><span class="pill blue">UNIME</span><span class="pill blue">IFBA</span><span class="pill green">Residência TIC</span>
+        <!-- Name card -->
+        <div style="background:var(--blue);border-radius:14px;padding:12px 16px;text-align:center;width:100%">
+          <div style="font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:5px">Prof. Me. Ramon Santos Costa</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.75);font-weight:600">✍️ Autor · 2026</div>
+        </div>
+        <!-- Stat chips -->
+        <div style="display:flex;flex-direction:column;gap:6px;width:100%">
+          <div style="background:var(--white);border:1.5px solid var(--blue-l);border-radius:10px;padding:8px 10px;text-align:center">
+            <div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:var(--blue);line-height:1">+15</div>
+            <div style="font-size:10px;color:var(--txt3);margin-top:2px">anos de experiência</div>
+          </div>
+          <div style="background:var(--white);border:1.5px solid var(--green-l);border-radius:10px;padding:8px 10px;text-align:center">
+            <div style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:900;color:var(--green);line-height:1">🏆</div>
+            <div style="font-size:10px;color:var(--txt3);margin-top:2px">Projetos TIC &amp; Inovação</div>
+          </div>
         </div>
       </div>
+
+      <!-- RIGHT — DETAILS GRID -->
+      <div style="display:flex;flex-direction:column;gap:12px">
+
+        <!-- Formação -->
+        <div style="background:var(--white);border:1.5px solid var(--blue-l);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow2)">
+          <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">🎯 Formação Acadêmica</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--txt2)">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px"></span>
+              <span><strong style="color:var(--txt)">Mestre</strong> em Educação em Ciências e Matemática — <strong style="color:var(--blue)">UESC</strong></span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--txt2)">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px"></span>
+              <span><strong style="color:var(--txt)">Licenciado</strong> em Computação — <strong style="color:var(--blue)">IFBA</strong></span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--txt2)">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px"></span>
+              <span><strong style="color:var(--txt)">Graduado</strong> em Análise e Desenvolvimento de Sistemas — <strong style="color:var(--blue)">UNOPAR</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Especialidades + Experiência -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div style="background:var(--green-xl);border:1.5px solid var(--green-l);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow2)">
+            <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--green2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">💡 Especialidades</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--green2);border:1.5px solid var(--green-l);font-size:11.5px;font-weight:700">EaD</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--green2);border:1.5px solid var(--green-l);font-size:11.5px;font-weight:700">Tecnologias Educacionais</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--green2);border:1.5px solid var(--green-l);font-size:11.5px;font-weight:700">Marketing Digital</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--green2);border:1.5px solid var(--green-l);font-size:11.5px;font-weight:700">Redes de Computadores</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--green2);border:1.5px solid var(--green-l);font-size:11.5px;font-weight:700">Design Instrucional</span>
+            </div>
+          </div>
+          <div style="background:var(--blue-xl);border:1.5px solid var(--blue-l);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow2)">
+            <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">🏫 Experiência</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">SENAI</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">SESI</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">SENAC</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">UESC</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">UNIME</span>
+              <span style="padding:4px 10px;border-radius:20px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue-l);font-size:11.5px;font-weight:700">SEC/BA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Atuação Destaque -->
+        <div style="background:linear-gradient(90deg,var(--blue-xl),var(--green-xl));border:1.5px solid var(--blue-l);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow2)">
+          <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">🚀 Atuação em Destaque</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--white);border-radius:10px;border:1.5px solid var(--blue-l)">
+              <span style="font-size:16px;flex-shrink:0">💻</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--blue);margin-bottom:2px">Tutor Front-End (UI/UX + Angular)</div>
+                <div style="font-size:11.5px;color:var(--txt3)">Residência de Software TIC 36 · CEPEDI</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--white);border-radius:10px;border:1.5px solid var(--green-l)">
+              <span style="font-size:16px;flex-shrink:0">🎯</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--green2);margin-bottom:2px">Coordenador de Desenvolvimento — Gerente de Projeto</div>
+                <div style="font-size:11.5px;color:var(--txt3)">Residência Software Bahia · CEPEDI | Softex</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
-    <div class="g3">
-      <div class="stat"><div class="sn" style="color:var(--blue)">+15</div><div class="sl">anos de experiência em Educação e Tecnologia</div></div>
-      <div class="stat"><div class="sn" style="color:var(--green)">4+</div><div class="sl">instituições de ensino onde lecionou</div></div>
-      <div class="stat"><div class="sn" style="color:var(--gold)">🏆</div><div class="sl">Projetos de TIC e inovação nos territórios</div></div>
-    </div>
+
   </div>
   <span class="slabel">03 / 25</span>
 </div>
 
-<!-- ════════════════════════════════
-     04 · SOBRE A COORDENAÇÃO
-════════════════════════════════ -->
-<div class="slide" id="s04" style="background:var(--white)">
-  <div class="top-bar" style="background:var(--green)"></div>
+<div class="slide" id="s04" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap sm" style="position:relative;z-index:2">
     <div class="eyebrow green">🎓 Coordenação do Projeto</div>
     <h2 class="head" style="margin-bottom:20px">Quem <span class="em-green">coordena</span> o projeto?</h2>
@@ -345,8 +441,16 @@
      05 · APRESENTAÇÃO DO CURSO
      BLOCO 1 — ABERTURA
 ════════════════════════════════ -->
-<div class="slide" id="s05" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),#2563EB)"></div>
+<div class="slide" id="s05" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🎬 Bloco 1 · Abertura — Slide 1 de 4</div>
     <h2 class="head" style="margin-bottom:6px">O que é este <span class="em-green">curso?</span></h2>
@@ -376,8 +480,16 @@
 <!-- ════════════════════════════════
      06 · CONTEXTO ATUAL
 ════════════════════════════════ -->
-<div class="slide" id="s06" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),#2563EB)"></div>
+<div class="slide" id="s06" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🌍 Bloco 1 · Abertura — Slide 2 de 4</div>
     <h2 class="head" style="margin-bottom:6px">O mundo está <span class="em-green">mudando</span> — rápido</h2>
@@ -422,8 +534,16 @@
 <!-- ════════════════════════════════
      07 · IMPORTÂNCIA DA IA
 ════════════════════════════════ -->
-<div class="slide" id="s07" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),#2563EB)"></div>
+<div class="slide" id="s07" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🤖 Bloco 1 · Abertura — Slide 3 de 4</div>
     <h2 class="head" style="margin-bottom:6px">Por que a <span class="em-green">Inteligência Artificial</span> importa para você?</h2>
@@ -447,8 +567,16 @@
 <!-- ════════════════════════════════
      08 · CONEXÃO COM O TERRITÓRIO
 ════════════════════════════════ -->
-<div class="slide" id="s08" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),#2563EB)"></div>
+<div class="slide" id="s08" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🗺️ Bloco 1 · Abertura — Slide 4 de 4</div>
     <h2 class="head" style="margin-bottom:6px">Tecnologia no <span class="em-green">Território Velho Chico</span></h2>
@@ -480,8 +608,16 @@
      09 · DESAFIOS DO MERCADO
      BLOCO 2 — REALIDADE E OPORTUNIDADE
 ════════════════════════════════ -->
-<div class="slide" id="s09" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--green),#0D9488)"></div>
+<div class="slide" id="s09" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">🌍 Bloco 2 · Realidade — Slide 1 de 5</div>
     <h2 class="head" style="margin-bottom:6px">Os <span style="color:var(--red)">desafios</span> do mercado atual</h2>
@@ -509,8 +645,16 @@
 <!-- ════════════════════════════════
      10 · FALTA DE ACESSO DIGITAL
 ════════════════════════════════ -->
-<div class="slide" id="s10" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--green),#0D9488)"></div>
+<div class="slide" id="s10" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">📊 Bloco 2 · Realidade — Slide 2 de 5</div>
     <h2 class="head" style="margin-bottom:6px">A <span style="color:var(--red)">brecha digital</span> ainda é real</h2>
@@ -551,8 +695,16 @@
 <!-- ════════════════════════════════
      11 · OPORTUNIDADES COM TECNOLOGIA
 ════════════════════════════════ -->
-<div class="slide" id="s11" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--green),#0D9488)"></div>
+<div class="slide" id="s11" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">🚀 Bloco 2 · Realidade — Slide 3 de 5</div>
     <h2 class="head" style="margin-bottom:6px">As <span class="em-green">oportunidades</span> são enormes</h2>
@@ -577,8 +729,16 @@
 <!-- ════════════════════════════════
      12 · EMPREENDEDORISMO LOCAL
 ════════════════════════════════ -->
-<div class="slide" id="s12" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--green),#0D9488)"></div>
+<div class="slide" id="s12" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">🌱 Bloco 2 · Realidade — Slide 4 de 5</div>
     <h2 class="head" style="margin-bottom:6px">Empreendedorismo <span class="em-green">local</span> que dá certo</h2>
@@ -602,8 +762,16 @@
 <!-- ════════════════════════════════
      13 · CASOS REAIS
 ════════════════════════════════ -->
-<div class="slide" id="s13" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--green),#0D9488)"></div>
+<div class="slide" id="s13" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">🏆 Bloco 2 · Realidade — Slide 5 de 5</div>
     <h2 class="head" style="margin-bottom:6px">Quando funciona, <span class="em-green">funciona de verdade</span></h2>
@@ -641,8 +809,16 @@
      14 · O QUE É IA (SIMPLES)
      BLOCO 3 — INTELIGÊNCIA ARTIFICIAL
 ════════════════════════════════ -->
-<div class="slide" id="s14" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div>
+<div class="slide" id="s14" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🤖 Bloco 3 · IA — Slide 1 de 5</div>
     <h2 class="head" style="margin-bottom:6px">O que é <span class="em-green">Inteligência Artificial?</span></h2>
@@ -679,8 +855,16 @@
 <!-- ════════════════════════════════
      15 · IA NO DIA A DIA
 ════════════════════════════════ -->
-<div class="slide" id="s15" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div>
+<div class="slide" id="s15" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">📱 Bloco 3 · IA — Slide 2 de 5</div>
     <h2 class="head" style="margin-bottom:6px">A IA já está no seu <span class="em-green">dia a dia</span></h2>
@@ -714,8 +898,16 @@
 <!-- ════════════════════════════════
      16 · IA NO TRABALHO
 ════════════════════════════════ -->
-<div class="slide" id="s16" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div>
+<div class="slide" id="s16" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">💼 Bloco 3 · IA — Slide 3 de 5</div>
     <h2 class="head" style="margin-bottom:6px">IA no <span class="em-green">trabalho</span>: o que ela pode fazer por você?</h2>
@@ -740,8 +932,16 @@
 <!-- ════════════════════════════════
      17 · IA PARA NEGÓCIOS LOCAIS
 ════════════════════════════════ -->
-<div class="slide" id="s17" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div>
+<div class="slide" id="s17" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🌾 Bloco 3 · IA — Slide 4 de 5</div>
     <h2 class="head" style="margin-bottom:6px">IA para <span class="em-green">negócios do território</span></h2>
@@ -775,8 +975,16 @@
 <!-- ════════════════════════════════
      18 · IA COMO OPORTUNIDADE
 ════════════════════════════════ -->
-<div class="slide" id="s18" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue2),var(--blue3))"></div>
+<div class="slide" id="s18" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap sm" style="position:relative;z-index:2">
     <div class="eyebrow blue">💡 Bloco 3 · IA — Slide 5 de 5</div>
     <h2 class="head" style="margin-bottom:6px">IA: <span class="em-green">oportunidade</span> ou ameaça?</h2>
@@ -811,8 +1019,16 @@
      19 · ESTRUTURA DO CURSO
      BLOCO 4 — O CURSO
 ════════════════════════════════ -->
-<div class="slide" id="s19" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+<div class="slide" id="s19" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🚀 Bloco 4 · O Curso — Slide 1 de 5</div>
     <h2 class="head" style="margin-bottom:6px">A <span class="em-green">estrutura</span> do curso</h2>
@@ -861,8 +1077,16 @@
 <!-- ════════════════════════════════
      20 · OS MÓDULOS (DETALHE)
 ════════════════════════════════ -->
-<div class="slide" id="s20" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+<div class="slide" id="s20" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">📚 Bloco 4 · O Curso — Slide 2 de 5</div>
     <h2 class="head" style="margin-bottom:20px">Os <span class="em-green">4 módulos</span> em detalhe</h2>
@@ -883,8 +1107,16 @@
 <!-- ════════════════════════════════
      21 · O QUE VOCÊ VAI APRENDER
 ════════════════════════════════ -->
-<div class="slide" id="s21" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+<div class="slide" id="s21" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow green">🎓 Bloco 4 · O Curso — Slide 3 de 5</div>
     <h2 class="head" style="margin-bottom:6px">O que você vai <span class="em-green">aprender e entregar</span></h2>
@@ -921,8 +1153,16 @@
 <!-- ════════════════════════════════
      22 · RESULTADOS ESPERADOS
 ════════════════════════════════ -->
-<div class="slide" id="s22" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+<div class="slide" id="s22" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">🏆 Bloco 4 · O Curso — Slide 4 de 5</div>
     <h2 class="head" style="margin-bottom:6px">Resultados <span class="em-green">esperados</span></h2>
@@ -946,8 +1186,16 @@
 <!-- ════════════════════════════════
      23 · METODOLOGIA PRÁTICA
 ════════════════════════════════ -->
-<div class="slide" id="s23" style="background:var(--bg)">
-  <div class="top-bar" style="background:linear-gradient(90deg,var(--blue),var(--green))"></div>
+<div class="slide" id="s23" style="background:var(--bg);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow blue">⚙️ Bloco 4 · O Curso — Slide 5 de 5</div>
     <h2 class="head" style="margin-bottom:6px">Como funciona a <span class="em-green">metodologia</span>?</h2>
@@ -984,8 +1232,16 @@
      24 · ENGAJAMENTO + PARTICIPAÇÃO
      BLOCO 5 — ENGAJAMENTO
 ════════════════════════════════ -->
-<div class="slide" id="s24" style="background:var(--white)">
-  <div class="top-bar" style="background:linear-gradient(90deg,#7C3AED,var(--blue))"></div>
+<div class="slide" id="s24" style="background:var(--white);padding-top:70px">
+  <div class="inst-bar">
+    <img src="logo_uneb.svg" style="height:44px;object-fit:contain" alt="UNEB"/>
+    <div style="text-align:center;flex:1">
+      <div style="font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;color:#fff;letter-spacing:.07em;text-transform:uppercase">Universidade do Estado da Bahia — UNEB</div>
+      <div style="font-family:'Outfit',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.04em">Departamento de Ciências Humanas e Tecnologias — DCHT · Campus XVII · Bom Jesus da Lapa — BA</div>
+    </div>
+    <img src="logo_usinasol.png" style="height:44px;object-fit:contain" alt="Usina do Sol"/>
+  </div>
+
   <div class="wrap" style="position:relative;z-index:2">
     <div class="eyebrow" style="background:#F5F3FF;color:#7C3AED;border:none">💡 Bloco 5 · Engajamento — Slide 1 de 2</div>
     <h2 class="head" style="margin-bottom:6px">O que faz a diferença <span class="em-green">é a prática</span></h2>
@@ -1044,18 +1300,18 @@
   <span class="slabel" style="color:rgba(255,255,255,.35)">25 / 25</span>
 </div>
 
-  <!-- ── NAV INSIDE DECK (never clipped by overflow:hidden on body) ── -->
+  <!-- ── NAVEGAÇÃO ── -->
   <div id="nav">
-    <button class="nav-prev" onclick="go(-1)" aria-label="Anterior" title="← Anterior">&#8592;</button>
+    <button class="nav-prev" onclick="go(-1)" aria-label="Anterior">&#8592;</button>
     <div class="nav-center">
-      <span id="ctr">1 / 25</span>
+      <span id="ctr">1 / 26</span>
       <div class="nav-sep"></div>
-      <span id="nmod">Abertura</span>
+      <span id="nmod">Capa</span>
     </div>
-    <button class="nav-next" onclick="go(1)" aria-label="Próximo" title="Próximo →">&#8594;</button>
+    <button class="nav-next" onclick="go(1)" aria-label="Próximo">&#8594;</button>
   </div>
 
-  <!-- ── FOOTER ── -->
+  <!-- ── RODAPÉ ── -->
   <footer id="site-footer">
     <div class="footer-authors">
       <span>✍️ <strong>Prof. Me. Ramon Santos Costa</strong> · Autor</span>
@@ -1070,8 +1326,15 @@
   </footer>
 
 </div><!-- /deck -->
+<a id="btn-pesquisa"
+   href="https://lightseagreen-dog-122429.hostingersite.com/pesquisa-letramento"
+   target="_blank"
+   rel="noopener">
+  <span class="btn-icon">🔬</span>
+  Pesquisa Acadêmica
+</a>
 
-  <!-- JavaScript -->
-  <script src="app.js"></script>
+
+<script src="app.js"></script>
 </body>
 </html>
