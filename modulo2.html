@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 2 — IA na Produtividade</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:      #1E3A8A;
+  --blue-mid:  #2563EB;
+  --blue-lt:   #DBEAFE;
+  --green:     #10B981;
+  --green-dk:  #059669;
+  --green-lt:  #D1FAE5;
+  --green-xs:  #F0FDF4;
+  --amber:     #F59E0B;
+  --amber-lt:  #FEF3C7;
+  --red:       #EF4444;
+  --red-lt:    #FEE2E2;
+  --gray-9:    #111827;
+  --gray-7:    #374151;
+  --gray-5:    #6B7280;
+  --gray-3:    #D1D5DB;
+  --gray-1:    #F9FAFB;
+  --white:     #FFFFFF;
+  --navy-grd:  linear-gradient(135deg, #0F1C3F 0%, #1E3A8A 100%);
+  --green-grd: linear-gradient(135deg, #064E3B 0%, #10B981 100%);
+  --amber-grd: linear-gradient(135deg, #78350F 0%, #F59E0B 100%);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE ENGINE
+═══════════════════════════════════════ */
+.slide {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 64px;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(50px);
+  transition: opacity 0.5s cubic-bezier(.4,0,.2,1),
+              transform 0.5s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition-duration: 0.35s;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE BACKGROUNDS
+═══════════════════════════════════════ */
+.bg-white   { background: var(--white); }
+.bg-light   { background: var(--gray-1); }
+.bg-navy    { background: var(--navy-grd); }
+.bg-green   { background: var(--green-grd); }
+.bg-amber   { background: var(--amber-grd); }
+.bg-pattern {
+  background: var(--white);
+  background-image: radial-gradient(var(--gray-3) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.bg-split-l {
+  background: linear-gradient(90deg, var(--blue) 45%, var(--white) 45%);
+}
+
+/* ═══════════════════════════════════════
+   CONTAINERS
+═══════════════════════════════════════ */
+.container {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.container.layout-split {
+  flex-direction: row;
+  gap: 48px;
+  align-items: center;
+}
+
+.col { flex: 1; }
+.col-wide { flex: 1.3; }
+.col-narrow { flex: 0.7; }
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════ */
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  color: var(--blue);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+h1 { font-size: clamp(32px, 4.5vw, 58px); }
+h2 { font-size: clamp(24px, 3.5vw, 42px); }
+h3 { font-size: clamp(18px, 2.5vw, 28px); }
+
+h1.on-dark, h2.on-dark, h3.on-dark { color: var(--white); }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+  max-width: 60px;
+}
+
+.eyebrow.white { color: rgba(255,255,255,0.6); }
+.eyebrow.amber { color: var(--amber); }
+
+p, li {
+  color: var(--gray-7);
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+p.on-dark, li.on-dark { color: rgba(255,255,255,0.75); }
+p.lead { font-size: clamp(16px, 1.9vw, 20px); font-weight: 300; color: var(--gray-5); }
+
+strong { font-weight: 700; color: var(--gray-9); }
+strong.green { color: var(--green-dk); }
+strong.blue  { color: var(--blue); }
+strong.on-dark { color: var(--white); }
+
+/* ═══════════════════════════════════════
+   HIGHLIGHT
+═══════════════════════════════════════ */
+.highlight {
+  background: var(--green);
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: 10px;
+  margin-top: 18px;
+  font-size: clamp(13px, 1.5vw, 16px);
+  font-weight: 500;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.highlight.amber { background: var(--amber); }
+.highlight.blue  { background: var(--blue); }
+.highlight.dark  { background: var(--gray-9); }
+
+.highlight-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+/* ═══════════════════════════════════════
+   CARD
+═══════════════════════════════════════ */
+.card {
+  background: var(--gray-1);
+  border: 1px solid var(--gray-3);
+  padding: 20px 24px;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+
+.card.blue-top  { border-top: 3px solid var(--blue); }
+.card.green-top { border-top: 3px solid var(--green); }
+.card.amber-top { border-top: 3px solid var(--amber); }
+.card.red-top   { border-top: 3px solid var(--red); }
+.card.on-dark {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.card h3 { margin-bottom: 8px; font-size: clamp(16px, 2vw, 22px); }
+
+/* ═══════════════════════════════════════
+   PROMPT BOX
+═══════════════════════════════════════ */
+.prompt-box {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--green);
+  background: var(--green-xs);
+  border-radius: 0 10px 10px 0;
+  position: relative;
+}
+
+.prompt-box.amber { border-left-color: var(--amber); background: var(--amber-lt); }
+.prompt-box.blue  { border-left-color: var(--blue-mid); background: var(--blue-lt); }
+.prompt-box.red   { border-left-color: var(--red); background: var(--red-lt); }
+
+.prompt-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-dk);
+  margin-bottom: 8px;
+}
+
+.prompt-label.amber { color: #92400E; }
+.prompt-label.blue  { color: var(--blue); }
+.prompt-label.red   { color: #991B1B; }
+
+.prompt-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 1.3vw, 14px);
+  color: var(--gray-7);
+  line-height: 1.7;
+}
+
+.prompt-text .var { color: var(--green-dk); font-weight: 600; }
+
+/* ═══════════════════════════════════════
+   IMAGE BOX
+═══════════════════════════════════════ */
+.image-box {
+  margin-top: 18px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+  border: 1px dashed #93C5FD;
+  border-radius: 12px;
+}
+
+.image-box .img-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 8px;
+}
+
+.image-box p {
+  font-style: italic;
+  color: var(--gray-5);
+  font-size: clamp(12px, 1.3vw, 14px);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   UTILITY COMPONENTS
+═══════════════════════════════════════ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+}
+
+.pill-blue  { background: var(--blue-lt); color: var(--blue); }
+.pill-green { background: var(--green-lt); color: var(--green-dk); }
+.pill-amber { background: var(--amber-lt); color: #92400E; }
+.pill-red   { background: var(--red-lt); color: #991B1B; }
+.pill-white {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--white);
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.item-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.item-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--gray-7);
+}
+
+.item-list li.on-dark { color: rgba(255,255,255,0.82); }
+
+.item-icon {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.icon-green { background: var(--green-lt); }
+.icon-blue  { background: var(--blue-lt); }
+.icon-amber { background: var(--amber-lt); }
+.icon-red   { background: var(--red-lt); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.mini-card {
+  background: var(--gray-1);
+  border: 1px solid var(--gray-3);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.mini-card .mc-icon { font-size: 32px; margin-bottom: 8px; }
+.mini-card .mc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+.mini-card .mc-body { font-size: 12px; color: var(--gray-5); line-height: 1.5; }
+
+.divider {
+  height: 1px;
+  background: var(--gray-3);
+  margin: 20px 0;
+}
+
+.divider.dark { background: rgba(255,255,255,0.12); }
+
+.slide-num {
+  position: absolute;
+  bottom: 20px;
+  right: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gray-3);
+  letter-spacing: 0.15em;
+}
+
+.slide-num.dark { color: rgba(255,255,255,0.2); }
+
+/* Decorative elements */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stat-block {
+  text-align: center;
+  padding: 16px;
+}
+
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-num.white { color: var(--white); }
+.stat-num .accent { color: var(--green); }
+
+.stat-label {
+  font-size: 12px;
+  color: var(--gray-5);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stat-label.white { color: rgba(255,255,255,0.6); }
+
+/* Comparison */
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+#nav {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(17,24,39,0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 9px 20px;
+  z-index: 9999;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+}
+
+.nb {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nb:hover { background: rgba(16,185,129,0.3); transform: scale(1.12); }
+.nb:disabled { opacity: 0.28; cursor: not-allowed; transform: none; }
+
+#counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+  min-width: 52px;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+#progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--blue-mid));
+  z-index: 9999;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 8px rgba(16,185,129,0.5);
+}
+
+/* Menu dots */
+#menu {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 9999;
+}
+
+.menu-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.menu-dot.active { background: var(--green); transform: scale(1.4); }
+.menu-dot:hover  { background: rgba(255,255,255,0.5); }
+
+/* ═══════════════════════════════════════
+   COVER SPECIFIC
+═══════════════════════════════════════ */
+.cover-number {
+  position: absolute;
+  bottom: -40px;
+  right: -20px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 280px;
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cover-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 800px) {
+  .slide { padding: 32px 28px; }
+  .container.layout-split { flex-direction: column; gap: 20px; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .compare-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="menu"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 1 — CAPA
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-navy" id="slide-0">
+  <div class="cover-grid"></div>
+  <div class="cover-number">2</div>
+  <!-- decorative orb -->
+  <div class="deco-circle" style="width:380px;height:380px;background:radial-gradient(circle,rgba(16,185,129,0.18),transparent 70%);top:-80px;right:-60px;"></div>
+  <div class="deco-circle" style="width:260px;height:260px;background:radial-gradient(circle,rgba(245,158,11,0.12),transparent 70%);bottom:40px;right:120px;"></div>
+
+  <div class="container" style="max-width:820px;">
+    <div class="badge-row" style="margin-bottom:24px;margin-top:0;">
+      <span class="pill pill-green">🎓 Letramento Digital & IA</span>
+      <span class="pill pill-white">2h Síncrona + 3h Prática</span>
+    </div>
+    <div class="eyebrow white">Módulo 02</div>
+    <h1 class="on-dark" style="margin-bottom:16px;">
+      Inteligência Artificial<br>na <em style="color:#34D399;font-style:italic;">Produtividade</em>
+    </h1>
+    <p class="on-dark" style="max-width:560px;margin-bottom:32px;font-size:clamp(15px,1.8vw,19px);">
+      Aprenda a usar IA generativa para trabalhar com mais agilidade, criar comunicações profissionais e otimizar seu negócio no dia a dia.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <span class="pill pill-white">🤖 ChatGPT</span>
+      <span class="pill pill-white">💎 Gemini</span>
+      <span class="pill pill-white">✍️ Engenharia de Prompts</span>
+      <span class="pill pill-white">📈 Produtividade</span>
+    </div>
+  </div>
+  <div class="slide-num dark">01 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 2 — APRESENTAÇÃO DO MÓDULO
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-1">
+  <div class="container layout-split">
+    <div class="col-wide">
+      <div class="eyebrow">Módulo 02 · Visão Geral</div>
+      <h2>O que você vai<br><span style="color:var(--green);">conquistar</span> aqui</h2>
+      <p class="lead" style="margin-bottom:18px;">Este módulo transforma a IA de conceito abstrato em ferramenta prática do seu dia a dia profissional.</p>
+      <ul class="item-list">
+        <li>
+          <div class="item-icon icon-blue">🧠</div>
+          <div><strong>Compreender</strong> o que é IA e como ela funciona na prática</div>
+        </li>
+        <li>
+          <div class="item-icon icon-green">⚙️</div>
+          <div><strong>Utilizar</strong> ferramentas de IA para aumentar produtividade</div>
+        </li>
+        <li>
+          <div class="item-icon icon-amber">✍️</div>
+          <div><strong>Criar prompts</strong> eficazes para obter resultados profissionais</div>
+        </li>
+        <li>
+          <div class="item-icon icon-green">💼</div>
+          <div><strong>Aplicar</strong> IA no atendimento, vendas e comunicação</div>
+        </li>
+      </ul>
+      <div class="highlight" style="margin-top:20px;">
+        <span class="highlight-icon">🎯</span>
+        Ao final, você terá materiais prontos: respostas automáticas, descrições de produtos e um pitch profissional criados com IA.
+      </div>
+    </div>
+    <div class="col-narrow">
+      <div style="background:var(--navy-grd);border-radius:20px;padding:28px;text-align:center;margin-bottom:14px;">
+        <div class="stat-num white"><span class="accent">20</span>h</div>
+        <div class="stat-label white">Carga horária total<br>do curso</div>
+      </div>
+      <div style="background:var(--green-grd);border-radius:20px;padding:28px;text-align:center;">
+        <div class="stat-num white"><span style="color:var(--amber);">5</span>h</div>
+        <div class="stat-label white">Deste módulo<br>2h + 3h prática</div>
+      </div>
+      <div class="image-box" style="margin-top:14px;">
+        <div class="img-label">🎨 Imagem sugerida</div>
+        <p>"Empreendedor utilizando notebook em ambiente de trabalho simples, luz natural, estilo documental, expressão focada, alta resolução"</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 3 — O QUE É IA
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-pattern" id="slide-2">
+  <div class="container">
+    <div class="eyebrow">Conceito Fundamental</div>
+    <h2>O que é <span style="color:var(--green);">Inteligência Artificial?</span></h2>
+    <p class="lead" style="margin-bottom:0;">IA é a capacidade de computadores realizarem tarefas que normalmente exigiriam inteligência humana — como escrever, analisar, criar e responder.</p>
+    <div class="grid-3" style="margin-top:20px;">
+      <div class="mini-card" style="border-top:3px solid var(--blue);">
+        <div class="mc-icon">📖</div>
+        <div class="mc-title">Aprende com dados</div>
+        <div class="mc-body">A IA é treinada com bilhões de textos para aprender padrões da linguagem humana.</div>
+      </div>
+      <div class="mini-card" style="border-top:3px solid var(--green);">
+        <div class="mc-icon">💬</div>
+        <div class="mc-title">Responde em tempo real</div>
+        <div class="mc-body">Conversa, sugere, corrige e cria conteúdo instantaneamente a partir das suas instruções.</div>
+      </div>
+      <div class="mini-card" style="border-top:3px solid var(--amber);">
+        <div class="mc-icon">🔄</div>
+        <div class="mc-title">Melhora continuamente</div>
+        <div class="mc-body">Quanto mais você usa e orienta, mais precisos se tornam os resultados obtidos.</div>
+      </div>
+    </div>
+    <div class="card green-top" style="display:flex;gap:16px;align-items:flex-start;">
+      <div style="font-size:28px;">💡</div>
+      <div>
+        <strong>Analogia simples:</strong>
+        <p style="margin-top:4px;">Pense na IA como um assistente muito inteligente que leu todos os livros do mundo e está pronto para ajudar você — basta pedir da forma certa.</p>
+      </div>
+    </div>
+    <div class="image-box" style="margin-top:14px;">
+      <div class="img-label">🎨 Imagem sugerida</div>
+      <p>"Diagrama visual simples mostrando a relação entre dados, algoritmos e respostas inteligentes, fundo branco, estilo infográfico moderno"</p>
+    </div>
+  </div>
+  <div class="slide-num">03 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 4 — IA NO DIA A DIA
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-3">
+  <div class="container layout-split">
+    <div class="col">
+      <div class="eyebrow">Contexto Prático</div>
+      <h2>A IA já está no<br><span style="color:var(--blue);">seu dia a dia</span></h2>
+      <p style="margin-bottom:14px;">Você provavelmente já usa Inteligência Artificial sem perceber. Veja os exemplos mais comuns:</p>
+      <ul class="item-list">
+        <li><div class="item-icon icon-blue">🎵</div><div><strong>Spotify/YouTube</strong> — as recomendações automáticas são IA</div></li>
+        <li><div class="item-icon icon-green">📱</div><div><strong>Correção automática</strong> do teclado do celular usa IA</div></li>
+        <li><div class="item-icon icon-amber">🛒</div><div><strong>Lojas online</strong> — "você também pode gostar" é IA</div></li>
+        <li><div class="item-icon icon-blue">🗺️</div><div><strong>Google Maps</strong> — previsão de trânsito usa IA</div></li>
+        <li><div class="item-icon icon-green">📧</div><div><strong>Gmail</strong> — detecção de spam e sugestões são IA</div></li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="highlight blue" style="margin-top:0;">
+        <span class="highlight-icon">🚀</span>
+        <div><strong class="on-dark">A diferença agora</strong> é que você pode usar a IA de forma <strong class="on-dark">ativa e estratégica</strong> — não apenas receber sugestões, mas criar, automatizar e inovar.</div>
+      </div>
+      <div class="card green-top" style="margin-top:16px;">
+        <div class="prompt-label">💡 Reflexão</div>
+        <p>Quem domina as ferramentas de IA hoje tem a mesma vantagem de quem aprendeu a usar o computador antes dos outros. <strong class="green">Você está na hora certa.</strong></p>
+      </div>
+      <div class="image-box" style="margin-top:14px;">
+        <div class="img-label">🎨 Imagem sugerida</div>
+        <p>"Pessoa olhando para o celular com aplicativos do cotidiano visíveis na tela, ambiente urbano, luz natural, estilo fotográfico moderno"</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">04 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 5 — IA NO MUNDO DO TRABALHO
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-navy" id="slide-4">
+  <div class="deco-circle" style="width:350px;height:350px;background:radial-gradient(circle,rgba(16,185,129,0.15),transparent 70%);top:-60px;right:-40px;"></div>
+  <div class="container">
+    <div class="eyebrow white">Mundo do Trabalho</div>
+    <h2 class="on-dark">Como a IA está<br>transformando <em style="color:#34D399;font-style:italic;">profissões</em></h2>
+    <div class="grid-2" style="margin-top:20px;">
+      <div class="card on-dark">
+        <div style="font-size:32px;margin-bottom:10px;">🛍️</div>
+        <h3 class="on-dark" style="font-size:18px;">Comércio e Vendas</h3>
+        <p class="on-dark" style="font-size:14px;">Resposta automática a clientes, descrição de produtos, gestão de estoque e análise de tendências de consumo.</p>
+      </div>
+      <div class="card on-dark">
+        <div style="font-size:32px;margin-bottom:10px;">✂️</div>
+        <h3 class="on-dark" style="font-size:18px;">Serviços e Beleza</h3>
+        <p class="on-dark" style="font-size:14px;">Agendamento automático, divulgação nas redes sociais, criação de conteúdo e atendimento via WhatsApp.</p>
+      </div>
+      <div class="card on-dark">
+        <div style="font-size:32px;margin-bottom:10px;">🌾</div>
+        <h3 class="on-dark" style="font-size:18px;">Agricultura e Artesanato</h3>
+        <p class="on-dark" style="font-size:14px;">Divulgação de produtos regionais, criação de histórias de marca e acesso a novos mercados consumidores.</p>
+      </div>
+      <div class="card on-dark">
+        <div style="font-size:32px;margin-bottom:10px;">📚</div>
+        <h3 class="on-dark" style="font-size:18px;">Educação e Capacitação</h3>
+        <p class="on-dark" style="font-size:14px;">Criação de materiais didáticos, resumos, explicações personalizadas e apoio na comunicação institucional.</p>
+      </div>
+    </div>
+    <div class="prompt-box" style="margin-top:16px;background:rgba(16,185,129,0.12);border-left-color:var(--green);">
+      <div class="prompt-label">💡 Prompt Modelo para Qualquer Profissional</div>
+      <div class="prompt-text">
+        "Sou <span class="var">[sua profissão]</span> e preciso de ajuda para <span class="var">[tarefa específica]</span>. Crie um <span class="var">[tipo de conteúdo]</span> voltado para <span class="var">[seu público-alvo]</span>, com linguagem <span class="var">[formal/informal]</span>."
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">05 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 6 — BENEFÍCIOS DA IA
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-5">
+  <div class="container">
+    <div class="eyebrow">Por que usar?</div>
+    <h2>Os <span style="color:var(--green);">benefícios reais</span> da IA<br>no seu trabalho</h2>
+    <div class="grid-3" style="margin-top:18px;">
+      <div style="background:var(--blue-lt);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">⚡</div>
+        <div style="font-weight:700;color:var(--blue);font-size:16px;margin-bottom:6px;">Velocidade</div>
+        <p style="font-size:13px;color:var(--gray-5);">Tarefas que levavam horas podem ser feitas em minutos com o auxílio da IA.</p>
+      </div>
+      <div style="background:var(--green-lt);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">✨</div>
+        <div style="font-weight:700;color:var(--green-dk);font-size:16px;margin-bottom:6px;">Qualidade</div>
+        <p style="font-size:13px;color:var(--gray-5);">Textos mais claros, atendimentos mais profissionais e materiais com visual melhorado.</p>
+      </div>
+      <div style="background:var(--amber-lt);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">💰</div>
+        <div style="font-weight:700;color:#92400E;font-size:16px;margin-bottom:6px;">Economia</div>
+        <p style="font-size:13px;color:var(--gray-5);">Redução de custos com serviços terceirizados, como redação, design de texto e suporte.</p>
+      </div>
+      <div style="background:#F3E8FF;border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🎯</div>
+        <div style="font-weight:700;color:#6D28D9;font-size:16px;margin-bottom:6px;">Precisão</div>
+        <p style="font-size:13px;color:var(--gray-5);">Conteúdo personalizado para o seu público-alvo com a linguagem e o tom certos.</p>
+      </div>
+      <div style="background:#FEE2E2;border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🔄</div>
+        <div style="font-weight:700;color:#991B1B;font-size:16px;margin-bottom:6px;">Consistência</div>
+        <p style="font-size:13px;color:var(--gray-5);">Padrão de qualidade mantido em todos os textos, mensagens e comunicações.</p>
+      </div>
+      <div style="background:#ECFDF5;border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🧘</div>
+        <div style="font-weight:700;color:var(--green-dk);font-size:16px;margin-bottom:6px;">Foco</div>
+        <p style="font-size:13px;color:var(--gray-5);">Com a IA cuidando de tarefas repetitivas, você foca no que realmente importa.</p>
+      </div>
+    </div>
+    <div class="image-box" style="margin-top:16px;">
+      <div class="img-label">🎨 Imagem sugerida</div>
+      <p>"Gráfico de crescimento de produtividade com ícones de ferramentas digitais ao redor, fundo branco, estilo infográfico limpo e moderno, cores azul e verde"</p>
+    </div>
+  </div>
+  <div class="slide-num">06 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 7 — PRODUTIVIDADE COM IA
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-6">
+  <div class="container layout-split">
+    <div class="col-wide">
+      <div class="eyebrow">Aplicação Prática</div>
+      <h2>IA como sua<br><span style="color:var(--blue);">assistente pessoal</span></h2>
+      <p style="margin-bottom:14px;">Imagine ter um assistente disponível 24 horas por dia, 7 dias por semana, que nunca cansa e está sempre pronto para ajudar.</p>
+      <ul class="item-list">
+        <li><div class="item-icon icon-green">📧</div><div>Escrever <strong>e-mails e mensagens</strong> profissionais rapidamente</div></li>
+        <li><div class="item-icon icon-blue">📝</div><div>Criar <strong>descrições de produtos</strong> atrativas e persuasivas</div></li>
+        <li><div class="item-icon icon-amber">🎤</div><div>Montar <strong>roteiros e apresentações</strong> para reuniões e vendas</div></li>
+        <li><div class="item-icon icon-green">💡</div><div>Gerar <strong>ideias criativas</strong> para campanhas e promoções</div></li>
+        <li><div class="item-icon icon-blue">🔍</div><div><strong>Resumir documentos</strong> e extrair informações essenciais</div></li>
+        <li><div class="item-icon icon-amber">🌐</div><div><strong>Traduzir e adaptar</strong> textos para diferentes públicos</div></li>
+      </ul>
+    </div>
+    <div class="col-narrow">
+      <div class="card green-top">
+        <div style="font-size:28px;margin-bottom:8px;">⏱️</div>
+        <p style="font-size:14px;"><strong>Exemplo real:</strong> Escrever uma descrição atrativa de um produto manualmente pode levar <strong>30 minutos</strong>. Com IA e um bom prompt, leva <strong class="green">menos de 2 minutos</strong>.</p>
+      </div>
+      <div class="prompt-box" style="margin-top:16px;">
+        <div class="prompt-label">💡 Prompt — Produtividade Geral</div>
+        <div class="prompt-text">
+          "Preciso de 5 ideias criativas de promoções para <span class="var">[meu negócio/produto]</span> voltadas para a época de <span class="var">[mês ou data comemorativa]</span>. Público-alvo: <span class="var">[perfil dos clientes]</span>."
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 8 — O QUE É PROMPT
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-7">
+  <div class="container">
+    <div class="eyebrow">Conceito-Chave</div>
+    <h2>O que é um <span style="color:var(--green);">prompt?</span></h2>
+    <div class="card green-top" style="padding:24px 28px;display:flex;gap:20px;align-items:flex-start;">
+      <div style="font-size:48px;flex-shrink:0;">💬</div>
+      <div>
+        <h3 style="margin-bottom:8px;">Definição simples</h3>
+        <p>Um <strong>prompt</strong> é a <strong class="green">instrução ou pergunta</strong> que você escreve para a IA. É como um pedido feito a um assistente — quanto mais claro e detalhado o pedido, melhor será o resultado.</p>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div>
+        <div style="font-size:13px;color:var(--gray-5);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">📌 O prompt é...</div>
+        <ul class="item-list" style="margin-top:0;">
+          <li><div class="item-icon icon-green">✅</div><div>A <strong>porta de entrada</strong> para qualquer tarefa com IA</div></li>
+          <li><div class="item-icon icon-green">✅</div><div>O que <strong>determina a qualidade</strong> do que a IA produz</div></li>
+          <li><div class="item-icon icon-green">✅</div><div>Uma <strong>habilidade que pode ser aprendida</strong> por qualquer pessoa</div></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;color:var(--gray-5);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">⚠️ Sem um bom prompt...</div>
+        <ul class="item-list" style="margin-top:0;">
+          <li><div class="item-icon icon-red">❌</div><div>A IA entrega <strong>respostas genéricas</strong> e pouco úteis</div></li>
+          <li><div class="item-icon icon-red">❌</div><div>Você perde <strong>tempo ajustando</strong> o resultado várias vezes</div></li>
+          <li><div class="item-icon icon-red">❌</div><div>O potencial da ferramenta <strong>não é aproveitado</strong></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px;">
+      <span class="highlight-icon">🎯</span>
+      <div><strong class="on-dark">Regra de ouro:</strong> Trate a IA como um profissional talentoso que acabou de entrar na sua equipe — ela precisa que você explique exatamente o que quer para entregar o melhor resultado.</div>
+    </div>
+  </div>
+  <div class="slide-num">08 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 9 — COMO PEDIR CORRETAMENTE
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-8">
+  <div class="container">
+    <div class="eyebrow">Técnica Essencial</div>
+    <h2>Como pedir <span style="color:var(--blue);">corretamente</span> à IA</h2>
+    <p style="margin-bottom:18px;">Comparação direta: veja a diferença entre um pedido vago e um prompt profissional.</p>
+    <div class="compare-row">
+      <div class="prompt-box red">
+        <div class="prompt-label red">❌ Prompt Vago — Resultado Ruim</div>
+        <div class="prompt-text" style="color:var(--gray-7);">
+          "Faz um texto sobre meu produto."
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#991B1B;background:var(--red-lt);padding:8px 12px;border-radius:6px;">
+          ⚠️ <strong>Problema:</strong> A IA não sabe qual é o produto, quem é o público, qual é o tom nem onde será publicado. O resultado será inútil.
+        </div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">✅ Prompt Profissional — Resultado Excelente</div>
+        <div class="prompt-text">
+          "Crie um texto persuasivo de <span class="var">2 parágrafos</span> para divulgar <span class="var">mel artesanal do Velho Chico</span> no WhatsApp. Destaque os benefícios naturais, a origem regional e o sabor. Público: pessoas que valorizam alimentação saudável. Termine com uma chamada para ação pedindo o contato."
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--green-dk);background:var(--green-lt);padding:8px 12px;border-radius:6px;">
+          ✅ <strong>Resultado:</strong> Texto específico, pronto para enviar e que realmente converte clientes.
+        </div>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:16px;">
+      <span class="highlight-icon">💡</span>
+      Quanto mais <strong class="on-dark">contexto e detalhes</strong> você fornecer, mais <strong class="on-dark">preciso e útil</strong> será o resultado da IA.
+    </div>
+    <div class="image-box" style="margin-top:14px;">
+      <div class="img-label">🎨 Imagem sugerida</div>
+      <p>"Comparação visual lado a lado entre um pedido vago e um pedido detalhado, setas indicando qualidade do resultado, design minimalista, fundo branco"</p>
+    </div>
+  </div>
+  <div class="slide-num">09 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 10 — ESTRUTURA DE UM BOM PROMPT
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-navy" id="slide-9">
+  <div class="deco-circle" style="width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,0.15),transparent 70%);bottom:40px;right:-40px;"></div>
+  <div class="container">
+    <div class="eyebrow amber">A Fórmula Profissional</div>
+    <h2 class="on-dark">Estrutura de um<br><em style="color:#34D399;font-style:italic;">prompt perfeito</em></h2>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card on-dark" style="display:flex;gap:16px;align-items:flex-start;padding:20px;">
+        <div style="width:40px;height:40px;background:rgba(30,58,138,0.5);border:1px solid rgba(59,130,246,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🎯</div>
+        <div>
+          <div style="font-weight:700;color:#93C5FD;font-size:14px;letter-spacing:0.1em;margin-bottom:4px;">1. CONTEXTO</div>
+          <p class="on-dark" style="font-size:14px;">Quem você é e qual é a situação? <em>"Sou artesão do Velho Chico e vendo cerâmica..."</em></p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:16px;align-items:flex-start;padding:20px;">
+        <div style="width:40px;height:40px;background:rgba(5,150,105,0.3);border:1px solid rgba(16,185,129,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🎯</div>
+        <div>
+          <div style="font-weight:700;color:#6EE7B7;font-size:14px;letter-spacing:0.1em;margin-bottom:4px;">2. OBJETIVO</div>
+          <p class="on-dark" style="font-size:14px;">O que você quer? <em>"...preciso de um texto para vender minha peça no Instagram..."</em></p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:16px;align-items:flex-start;padding:20px;">
+        <div style="width:40px;height:40px;background:rgba(180,83,9,0.3);border:1px solid rgba(245,158,11,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">📋</div>
+        <div>
+          <div style="font-weight:700;color:#FCD34D;font-size:14px;letter-spacing:0.1em;margin-bottom:4px;">3. FORMATO</div>
+          <p class="on-dark" style="font-size:14px;">Como quer o resultado? <em>"...em 3 parágrafos curtos, linguagem acessível e um emoji..."</em></p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:16px;align-items:flex-start;padding:20px;">
+        <div style="width:40px;height:40px;background:rgba(124,58,237,0.3);border:1px solid rgba(167,139,250,0.4);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">✏️</div>
+        <div>
+          <div style="font-weight:700;color:#C4B5FD;font-size:14px;letter-spacing:0.1em;margin-bottom:4px;">4. DETALHES</div>
+          <p class="on-dark" style="font-size:14px;">Informações específicas. <em>"...destaque o valor cultural, o processo artesanal e inclua chamada para contato."</em></p>
+        </div>
+      </div>
+    </div>
+    <div class="prompt-box" style="margin-top:16px;background:rgba(16,185,129,0.12);border-left-color:var(--green);">
+      <div class="prompt-label">✅ Prompt Completo com a Fórmula COFD</div>
+      <div class="prompt-text" style="color:rgba(255,255,255,0.85);">
+        "Sou artesão do Velho Chico e vendo cerâmica regional. Preciso de um texto para vender minha peça no Instagram. Escreva em 3 parágrafos curtos, linguagem acessível com um emoji. Destaque o valor cultural, o processo artesanal e termine com convite para contato pelo WhatsApp."
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">10 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 11 — ERROS COMUNS
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-10">
+  <div class="container">
+    <div class="eyebrow" style="color:var(--red);">⚠️ Atenção</div>
+    <h2>Erros comuns ao <span style="color:var(--red);">usar a IA</span> e como evitá-los</h2>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card red-top">
+        <div class="prompt-label red">❌ Erro 1 — Ser Vago Demais</div>
+        <p style="font-size:14px;margin-bottom:8px;"><em>"Me ajuda com um texto."</em></p>
+        <div style="background:var(--green-xs);border-radius:6px;padding:10px 12px;">
+          <p style="font-size:13px;color:var(--green-dk);"><strong>✅ Solução:</strong> Especifique o produto, o público, o canal e o tom da comunicação.</p>
+        </div>
+      </div>
+      <div class="card red-top">
+        <div class="prompt-label red">❌ Erro 2 — Aceitar Tudo sem Revisar</div>
+        <p style="font-size:14px;margin-bottom:8px;">Publicar o texto da IA sem ler e adaptar para sua realidade.</p>
+        <div style="background:var(--green-xs);border-radius:6px;padding:10px 12px;">
+          <p style="font-size:13px;color:var(--green-dk);"><strong>✅ Solução:</strong> Use a IA como ponto de partida. Sempre revise, personalize e confira os fatos.</p>
+        </div>
+      </div>
+      <div class="card red-top">
+        <div class="prompt-label red">❌ Erro 3 — Desistir no Primeiro Resultado</div>
+        <p style="font-size:14px;margin-bottom:8px;">Se o primeiro resultado não ficou bom, desistir da ferramenta.</p>
+        <div style="background:var(--green-xs);border-radius:6px;padding:10px 12px;">
+          <p style="font-size:13px;color:var(--green-dk);"><strong>✅ Solução:</strong> Refine o prompt. Diga "melhore isso" ou "adicione tal detalhe". A IA aprende com o diálogo.</p>
+        </div>
+      </div>
+      <div class="card red-top">
+        <div class="prompt-label red">❌ Erro 4 — Compartilhar Dados Sensíveis</div>
+        <p style="font-size:14px;margin-bottom:8px;">Inserir senhas, CPF, dados bancários ou informações confidenciais na IA.</p>
+        <div style="background:var(--green-xs);border-radius:6px;padding:10px 12px;">
+          <p style="font-size:13px;color:var(--green-dk);"><strong>✅ Solução:</strong> Use a IA apenas para conteúdo público. Nunca insira dados pessoais sensíveis.</p>
+        </div>
+      </div>
+    </div>
+    <div class="highlight amber" style="margin-top:16px;">
+      <span class="highlight-icon">⚠️</span>
+      <div><strong class="on-dark">Lembre-se:</strong> A IA é uma ferramenta poderosa, mas exige seu julgamento crítico. Você é sempre o responsável pelo conteúdo final publicado.</div>
+    </div>
+  </div>
+  <div class="slide-num">11 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 12 — FERRAMENTA: CHATGPT
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-11">
+  <div class="container layout-split">
+    <div class="col">
+      <div class="eyebrow green">Ferramenta Principal</div>
+      <h2>🤖 ChatGPT</h2>
+      <p style="margin-bottom:14px;">Desenvolvido pela OpenAI, o ChatGPT é a ferramenta de IA conversacional mais acessível e poderosa para uso profissional cotidiano.</p>
+      <ul class="item-list">
+        <li><div class="item-icon icon-green">💬</div><div>Conversa em português com linguagem natural</div></li>
+        <li><div class="item-icon icon-green">📝</div><div>Cria, reescreve, corrige e resume textos</div></li>
+        <li><div class="item-icon icon-green">🤖</div><div>Ideal para atendimento, vendas e marketing</div></li>
+        <li><div class="item-icon icon-green">🆓</div><div>Versão gratuita disponível em chat.openai.com</div></li>
+      </ul>
+      <div class="highlight">
+        <span class="highlight-icon">🚀</span>
+        <div>Acesse em: <strong class="on-dark">chat.openai.com</strong> — crie uma conta gratuita e comece agora mesmo!</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card green-top">
+        <h3 style="font-size:18px;">Para que usar o ChatGPT?</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <div style="background:var(--green-xs);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--gray-7);">📧 Escrever e-mails e mensagens profissionais</div>
+          <div style="background:var(--green-xs);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--gray-7);">🛍️ Criar descrições de produtos e serviços</div>
+          <div style="background:var(--green-xs);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--gray-7);">🎤 Montar roteiros de apresentação e pitch</div>
+          <div style="background:var(--green-xs);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--gray-7);">💡 Gerar ideias para campanhas e posts</div>
+          <div style="background:var(--green-xs);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--gray-7);">🤖 Criar respostas automáticas para clientes</div>
+        </div>
+      </div>
+      <div class="image-box" style="margin-top:14px;">
+        <div class="img-label">🎨 Imagem sugerida</div>
+        <p>"Interface do ChatGPT em notebook, mão digitando, ambiente de trabalho moderno, luz natural, alta resolução"</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">12 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 13 — FERRAMENTA: GEMINI
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-12">
+  <div class="container layout-split">
+    <div class="col">
+      <div class="eyebrow blue">Ferramenta de Apoio</div>
+      <h2>💎 Google Gemini</h2>
+      <p style="margin-bottom:14px;">Desenvolvido pelo Google, o Gemini integra-se aos serviços que você já usa — Gmail, Drive e Documentos — tornando-se uma extensão natural do seu trabalho.</p>
+      <ul class="item-list">
+        <li><div class="item-icon icon-blue">🔗</div><div>Integrado ao Google Workspace (Gmail, Drive)</div></li>
+        <li><div class="item-icon icon-blue">📄</div><div>Analisa documentos e PDFs enviados por você</div></li>
+        <li><div class="item-icon icon-blue">🌐</div><div>Acessa informações atualizadas da internet</div></li>
+        <li><div class="item-icon icon-blue">🆓</div><div>Gratuito em: gemini.google.com</div></li>
+      </ul>
+      <div class="highlight blue">
+        <span class="highlight-icon">💡</span>
+        <div><strong class="on-dark">Dica:</strong> Use o Gemini para analisar contratos, planilhas ou documentos de clientes. Ele lê o arquivo e responde suas perguntas sobre o conteúdo.</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card blue-top">
+        <h3 style="font-size:18px;">ChatGPT vs. Gemini — Quando usar?</h3>
+        <table style="width:100%;margin-top:12px;border-collapse:collapse;font-size:13px;">
+          <tr style="background:var(--blue-lt);">
+            <th style="padding:8px;text-align:left;color:var(--blue);border-radius:6px 0 0 0;">Tarefa</th>
+            <th style="padding:8px;text-align:center;color:var(--blue);">ChatGPT</th>
+            <th style="padding:8px;text-align:center;color:var(--blue);border-radius:0 6px 0 0;">Gemini</th>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-3);">
+            <td style="padding:8px;color:var(--gray-7);">Criar textos e posts</td>
+            <td style="padding:8px;text-align:center;">⭐⭐⭐</td>
+            <td style="padding:8px;text-align:center;">⭐⭐⭐</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-3);background:var(--gray-1);">
+            <td style="padding:8px;color:var(--gray-7);">Analisar documentos</td>
+            <td style="padding:8px;text-align:center;">⭐⭐</td>
+            <td style="padding:8px;text-align:center;">⭐⭐⭐</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-3);">
+            <td style="padding:8px;color:var(--gray-7);">Pesquisas atualizadas</td>
+            <td style="padding:8px;text-align:center;">⭐⭐</td>
+            <td style="padding:8px;text-align:center;">⭐⭐⭐</td>
+          </tr>
+          <tr style="background:var(--gray-1);">
+            <td style="padding:8px;color:var(--gray-7);">Integração com Drive</td>
+            <td style="padding:8px;text-align:center;">—</td>
+            <td style="padding:8px;text-align:center;">⭐⭐⭐</td>
+          </tr>
+        </table>
+      </div>
+      <div class="prompt-box" style="margin-top:14px;">
+        <div class="prompt-label">💡 Prompt — Usando o Gemini com Documentos</div>
+        <div class="prompt-text">
+          "Analise este contrato [arquivo] e me diga: quais são as principais obrigações do fornecedor e quais são as datas de pagamento? Responda em formato de lista."
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">13 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 14 — APLICAÇÕES PRÁTICAS
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-green" id="slide-13">
+  <div class="deco-circle" style="width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);top:-60px;right:-40px;"></div>
+  <div class="container">
+    <div class="eyebrow white">Mão na Massa</div>
+    <h2 class="on-dark">Aplicações práticas<br>da IA para <em style="font-style:italic;color:var(--amber);">seu negócio</em></h2>
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">🤖</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Atendimento<br>Automático</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Respostas rápidas e profissionais para clientes via WhatsApp e redes sociais</div>
+      </div>
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">🛍️</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Descrição de<br>Produtos</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Textos atraentes que destacam benefícios e convencem o cliente a comprar</div>
+      </div>
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">🎤</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Pitch<br>Profissional</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Apresentação estruturada do seu negócio para clientes, parceiros e investidores</div>
+      </div>
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">📱</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Conteúdo para<br>Redes Sociais</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Legendas, hashtags e roteiros de vídeo para Instagram, Facebook e WhatsApp</div>
+      </div>
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">📊</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Relatórios<br>e Resumos</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Síntese de documentos longos e geração de relatórios simples para apresentar</div>
+      </div>
+      <div class="card on-dark" style="text-align:center;padding:22px 18px;">
+        <div style="font-size:40px;margin-bottom:12px;">💡</div>
+        <div style="font-weight:700;color:var(--white);font-size:15px;margin-bottom:6px;">Geração de<br>Ideias</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);">Brainstorming de campanhas, promoções e soluções para problemas do negócio</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">14 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 15 — ATENDIMENTO AUTOMÁTICO
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-14">
+  <div class="container">
+    <div class="eyebrow">Aplicação Prática 01</div>
+    <h2>🤖 Criando respostas automáticas<br><span style="color:var(--green);">para atendimento ao cliente</span></h2>
+    <div class="grid-2" style="margin-top:16px;gap:16px;">
+      <div>
+        <p style="margin-bottom:12px;">Respostas automáticas garantem que nenhum cliente fique sem resposta, mesmo quando você está ocupado ou fora do horário comercial.</p>
+        <div class="card green-top">
+          <div style="font-size:13px;color:var(--gray-5);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Estrutura ideal de uma resposta automática</div>
+          <ul class="item-list" style="margin-top:0;gap:6px;">
+            <li><div class="item-icon icon-green" style="min-width:28px;">1</div><div><strong>Saudação</strong> personalizada com nome da empresa</div></li>
+            <li><div class="item-icon icon-green" style="min-width:28px;">2</div><div><strong>Confirmação</strong> de que o cliente foi recebido</div></li>
+            <li><div class="item-icon icon-blue" style="min-width:28px;">3</div><div><strong>Expectativa</strong> de quando será respondido</div></li>
+            <li><div class="item-icon icon-amber" style="min-width:28px;">4</div><div><strong>Direcionamento</strong> para links ou informações úteis</div></li>
+            <li><div class="item-icon icon-green" style="min-width:28px;">5</div><div><strong>Encerramento</strong> acolhedor e profissional</div></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="prompt-box" style="margin-top:0;">
+          <div class="prompt-label">💡 Prompt — Atendimento Automático</div>
+          <div class="prompt-text">
+            "Crie uma mensagem automática de boas-vindas para o WhatsApp Business de <span class="var">[nome do negócio]</span>, que vende <span class="var">[produto/serviço]</span>. A mensagem deve ser calorosa e profissional, confirmar que o cliente foi recebido e informar que será atendido em até <span class="var">[X horas]</span>. Inclua um link para o cardápio/catálogo: <span class="var">[link]</span>."
+          </div>
+        </div>
+        <div style="margin-top:12px;background:var(--white);border:1px solid var(--gray-3);border-radius:12px;padding:16px;">
+          <div style="font-size:12px;font-weight:700;color:var(--gray-5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">💬 Exemplo de Resultado</div>
+          <div style="background:#DCF8C6;border-radius:12px 12px 0 12px;padding:12px 14px;font-size:14px;color:var(--gray-9);line-height:1.6;max-width:85%;margin-left:auto;">
+            Olá! 👋 Seja bem-vindo(a) à <strong>Mel do Velho Chico</strong>! 🍯<br><br>
+            Recebemos sua mensagem e em breve um de nossos atendentes entrará em contato. Enquanto isso, confira nosso catálogo: <em style="color:var(--blue);">bit.ly/mel-chico</em><br><br>
+            Obrigado pela preferência! ✨
+          </div>
+        </div>
+        <div class="image-box" style="margin-top:12px;">
+          <div class="img-label">🎨 Imagem sugerida</div>
+          <p>"Tela de celular com WhatsApp Business aberto, mensagem automática sendo configurada, mãos segurando o celular, fundo neutro"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">15 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 16 — DESCRIÇÃO DE PRODUTOS
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-15">
+  <div class="container">
+    <div class="eyebrow">Aplicação Prática 02</div>
+    <h2>🛍️ Criando descrições de produtos<br><span style="color:var(--green);">atrativas e que vendem</span></h2>
+    <div class="compare-row" style="margin-top:16px;gap:20px;">
+      <div>
+        <div class="prompt-box red" style="margin-top:0;">
+          <div class="prompt-label red">❌ Descrição Fraca</div>
+          <div class="prompt-text" style="color:var(--gray-7);">
+            "Mel de abelha. 500g. R$ 35,00."
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;background:var(--red-lt);border-color:transparent;">
+          <p style="font-size:13px;color:#991B1B;">❌ Não desperta desejo, não destaca diferencial e não conta a história do produto.</p>
+        </div>
+      </div>
+      <div>
+        <div class="prompt-box" style="margin-top:0;">
+          <div class="prompt-label">✅ Descrição Criada com IA</div>
+          <div class="prompt-text" style="color:var(--gray-7);">
+            "🍯 <strong>Mel Puro do Velho Chico</strong><br>Direto das flores silvestres às margens do Rio São Francisco, nosso mel artesanal é colhido com cuidado e carrega todo o sabor genuíno do sertão baiano. Sem aditivos, sem conservantes — apenas natureza em cada gota. <em>500g · R$ 35,00</em><br>🌿 Saudável · Regional · Artesanal"
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;background:var(--green-lt);border-color:transparent;">
+          <p style="font-size:13px;color:var(--green-dk);">✅ Conta uma história, valoriza a origem, desperta desejo e diferencia o produto.</p>
+        </div>
+      </div>
+    </div>
+    <div class="prompt-box amber" style="margin-top:16px;">
+      <div class="prompt-label amber">💡 Prompt — Descrição de Produto</div>
+      <div class="prompt-text">
+        "Crie uma descrição atrativa para <span class="var">[nome do produto]</span> que custa <span class="var">[valor]</span>. O produto é <span class="var">[características]</span> e tem como diferenciais <span class="var">[benefícios]</span>. Público-alvo: <span class="var">[perfil]</span>. Use linguagem <span class="var">[formal/descontraída]</span> e inclua emojis. Máximo de 80 palavras."
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:14px;">
+      <span class="highlight-icon">📈</span>
+      Descrições bem escritas aumentam em média <strong class="on-dark">30% a taxa de conversão</strong> em vendas pelo WhatsApp e redes sociais.
+    </div>
+  </div>
+  <div class="slide-num">16 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 17 — PITCH PROFISSIONAL
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="slide-16">
+  <div class="container layout-split">
+    <div class="col-wide">
+      <div class="eyebrow">Aplicação Prática 03</div>
+      <h2>🎤 Criando um<br><span style="color:var(--blue);">pitch profissional</span></h2>
+      <p style="margin-bottom:14px;">Um <strong>pitch</strong> é uma apresentação curta e persuasiva do seu negócio. Com IA, você cria um pitch estruturado e convincente em minutos.</p>
+      <div class="card blue-top">
+        <div style="font-size:13px;color:var(--gray-5);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;">Estrutura do Pitch Ideal (30–60 segundos)</div>
+        <ul class="item-list" style="margin-top:0;">
+          <li><div class="item-icon icon-blue" style="font-size:12px;font-weight:700;">1</div><div><strong>Apresentação:</strong> Quem é você e o que faz?</div></li>
+          <li><div class="item-icon icon-blue" style="font-size:12px;font-weight:700;">2</div><div><strong>Problema:</strong> Qual dificuldade você resolve?</div></li>
+          <li><div class="item-icon icon-blue" style="font-size:12px;font-weight:700;">3</div><div><strong>Solução:</strong> Como o seu produto/serviço resolve?</div></li>
+          <li><div class="item-icon icon-green" style="font-size:12px;font-weight:700;">4</div><div><strong>Diferencial:</strong> Por que escolher você?</div></li>
+          <li><div class="item-icon icon-amber" style="font-size:12px;font-weight:700;">5</div><div><strong>Chamada:</strong> O que você quer que a pessoa faça agora?</div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-narrow">
+      <div class="prompt-box" style="margin-top:0;">
+        <div class="prompt-label">💡 Prompt — Pitch Profissional</div>
+        <div class="prompt-text">
+          "Crie um pitch de 60 segundos para apresentar meu negócio de <span class="var">[produto/serviço]</span>. Meu público-alvo são <span class="var">[perfil dos clientes]</span>. Meu diferencial é <span class="var">[o que me distingue]</span>. Quero que o pitch seja <span class="var">[inspirador/direto/emocional]</span> e termine com um convite para <span class="var">[ação desejada]</span>."
+        </div>
+      </div>
+      <div class="card green-top" style="margin-top:16px;">
+        <div style="font-size:13px;color:var(--gray-5);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">🎯 Onde usar o pitch?</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="background:var(--green-xs);padding:8px 12px;border-radius:6px;font-size:13px;">📱 Stories e Reels no Instagram</div>
+          <div style="background:var(--green-xs);padding:8px 12px;border-radius:6px;font-size:13px;">🤝 Feiras e eventos locais</div>
+          <div style="background:var(--green-xs);padding:8px 12px;border-radius:6px;font-size:13px;">💼 Reuniões com parceiros</div>
+          <div style="background:var(--green-xs);padding:8px 12px;border-radius:6px;font-size:13px;">📧 E-mails de apresentação</div>
+        </div>
+      </div>
+      <div class="image-box" style="margin-top:14px;">
+        <div class="img-label">🎨 Imagem sugerida</div>
+        <p>"Empreendedor apresentando seu produto com confiança para uma pequena audiência, ambiente comunitário, luz natural, estilo documental"</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">17 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 18 — EXEMPLOS DE PROMPTS APLICADOS
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-white" id="slide-17">
+  <div class="container">
+    <div class="eyebrow">Galeria de Prompts</div>
+    <h2>Exemplos de prompts<br><span style="color:var(--green);">prontos para usar</span></h2>
+    <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;">
+      <div class="prompt-box">
+        <div class="prompt-label">📧 Prompt — Mensagem de Cobrança Educada</div>
+        <div class="prompt-text">
+          "Escreva uma mensagem de cobrança educada e profissional para um cliente que está com pagamento em atraso de <span class="var">[X dias]</span>. Valor: <span class="var">[R$]</span>. Tom: amigável mas firme. Ofereça a possibilidade de parcelamento."
+        </div>
+      </div>
+      <div class="prompt-box amber">
+        <div class="prompt-label amber">📲 Prompt — Post para Redes Sociais</div>
+        <div class="prompt-text">
+          "Crie uma legenda engajante para o Instagram divulgando <span class="var">[produto/serviço/promoção]</span>. Inclua 5 hashtags relevantes, um emoji relacionado e uma pergunta para estimular comentários. Tom: descontraído e animado."
+        </div>
+      </div>
+      <div class="prompt-box blue">
+        <div class="prompt-label blue">🤝 Prompt — E-mail de Parceria</div>
+        <div class="prompt-text">
+          "Escreva um e-mail formal propondo uma parceria entre minha empresa <span class="var">[nome]</span> e <span class="var">[empresa parceira]</span>. Explique que somos <span class="var">[o que fazemos]</span> e como a parceria beneficiaria ambos: <span class="var">[benefícios]</span>. Tom: profissional e propositivo."
+        </div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">🎁 Prompt — Campanha de Promoção</div>
+        <div class="prompt-text">
+          "Crie uma campanha promocional para <span class="var">[nome do negócio]</span> no mês de <span class="var">[mês/data]</span>. Inclua: nome da campanha, oferta principal, mensagem para WhatsApp, texto para Instagram e uma chamada urgente. Tom criativo e motivador."
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">18 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 19 — BOAS PRÁTICAS
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-navy" id="slide-18">
+  <div class="deco-circle" style="width:380px;height:380px;background:radial-gradient(circle,rgba(16,185,129,0.12),transparent 70%);bottom:-80px;right:-60px;"></div>
+  <div class="container">
+    <div class="eyebrow green">Boas Práticas</div>
+    <h2 class="on-dark">Use a IA com<br><em style="color:#34D399;font-style:italic;">responsabilidade</em> e eficiência</h2>
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">✅</div>
+        <div>
+          <div style="font-weight:700;color:#6EE7B7;font-size:15px;margin-bottom:4px;">Sempre revise o conteúdo gerado</div>
+          <p class="on-dark" style="font-size:13px;">A IA pode cometer erros factuais. Valide datas, nomes, valores e dados antes de publicar.</p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">✅</div>
+        <div>
+          <div style="font-weight:700;color:#6EE7B7;font-size:15px;margin-bottom:4px;">Personalize a resposta com sua voz</div>
+          <p class="on-dark" style="font-size:13px;">Adapte o texto gerado para que reflita sua identidade e a cultura da sua comunidade.</p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">✅</div>
+        <div>
+          <div style="font-weight:700;color:#6EE7B7;font-size:15px;margin-bottom:4px;">Seja específico nos prompts</div>
+          <p class="on-dark" style="font-size:13px;">Quanto mais detalhes você fornecer, mais útil será o resultado. Use a fórmula COFD.</p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">✅</div>
+        <div>
+          <div style="font-weight:700;color:#6EE7B7;font-size:15px;margin-bottom:4px;">Itere e melhore</div>
+          <p class="on-dark" style="font-size:13px;">Se o resultado não ficou ideal, continue a conversa: "melhore o parágrafo 2" ou "use um tom mais formal".</p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">⚠️</div>
+        <div>
+          <div style="font-weight:700;color:#FCD34D;font-size:15px;margin-bottom:4px;">Não insira dados sensíveis</div>
+          <p class="on-dark" style="font-size:13px;">Nunca compartilhe senhas, CPF, dados bancários ou informações confidenciais na IA.</p>
+        </div>
+      </div>
+      <div class="card on-dark" style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">⚠️</div>
+        <div>
+          <div style="font-weight:700;color:#FCD34D;font-size:15px;margin-bottom:4px;">Mantenha sua autenticidade</div>
+          <p class="on-dark" style="font-size:13px;">Use a IA como apoio criativo, não como substituta da sua identidade e do seu relacionamento com os clientes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">19 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SLIDE 20 — RESULTADO ESPERADO / ENCERRAMENTO
+═══════════════════════════════════════════════════ -->
+<section class="slide bg-navy" id="slide-19">
+  <div class="cover-grid"></div>
+  <div class="deco-circle" style="width:400px;height:400px;background:radial-gradient(circle,rgba(16,185,129,0.18),transparent 70%);top:-100px;right:-80px;"></div>
+  <div class="deco-circle" style="width:280px;height:280px;background:radial-gradient(circle,rgba(245,158,11,0.14),transparent 70%);bottom:0;left:60px;"></div>
+  <div class="container" style="max-width:820px;">
+    <div class="eyebrow green">🎓 Resultado do Módulo 02</div>
+    <h2 class="on-dark" style="margin-bottom:20px;">O que você <em style="color:#34D399;font-style:italic;">conquistou</em><br>neste módulo</h2>
+    <div class="grid-3" style="margin-top:0;">
+      <div style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🤖</div>
+        <div style="font-weight:700;color:#6EE7B7;font-size:14px;margin-bottom:6px;">Resposta Automática</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">Mensagem profissional de boas-vindas para o WhatsApp Business</div>
+      </div>
+      <div style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🛍️</div>
+        <div style="font-weight:700;color:#FCD34D;font-size:14px;margin-bottom:6px;">Descrição de Produto</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">Texto atrativo criado com IA, pronto para publicar e vender</div>
+      </div>
+      <div style="background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:16px;padding:22px;text-align:center;">
+        <div style="font-size:40px;margin-bottom:10px;">🎤</div>
+        <div style="font-weight:700;color:#93C5FD;font-size:14px;margin-bottom:6px;">Pitch Profissional</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.6);">Apresentação de 60 segundos do seu negócio, estruturada com IA</div>
+      </div>
+    </div>
+    <div class="divider dark" style="margin:24px 0;"></div>
+    <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:22px 26px;">
+      <div style="font-size:13px;color:rgba(255,255,255,0.45);font-family:'JetBrains Mono',monospace;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;">Próximos passos</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:10px;">✅ Crie uma conta gratuita no ChatGPT e no Gemini hoje mesmo</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:10px;">✅ Pratique a fórmula COFD em pelo menos 3 prompts diferentes</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:10px;">✅ Configure uma resposta automática no WhatsApp Business</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);display:flex;align-items:center;gap:10px;">✅ Reescreva a descrição de um produto usando IA e compare os resultados</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;text-align:center;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.2em;text-transform:uppercase;">
+        Prof. Me. Ramon Santos Costa · 2026 · Projeto Usina do Sol · UNEB
+      </div>
+    </div>
+  </div>
+  <div class="slide-num dark">20 / 20</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════════════════════ -->
+<nav id="nav">
+  <button class="nb" id="btn-prev" onclick="prev()">←</button>
+  <span id="counter">1 / 20</span>
+  <button class="nb" id="btn-next" onclick="next()">→</button>
+</nav>
+
+<script>
+const TOTAL = 20;
+let cur = 0;
+
+const slides = () => document.querySelectorAll('.slide');
+const menuEl = document.getElementById('menu');
+
+// Build dot menu
+for (let i = 0; i < TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'menu-dot' + (i === 0 ? ' active' : '');
+  d.title = `Slide ${i + 1}`;
+  d.onclick = () => goTo(i);
+  menuEl.appendChild(d);
+}
+
+function goTo(idx) {
+  const ss = slides();
+  ss[cur].classList.remove('active');
+  ss[cur].classList.add('exit');
+  const prev_idx = cur;
+  cur = idx;
+  setTimeout(() => ss[prev_idx].classList.remove('exit'), 400);
+  ss[cur].classList.add('active');
+  updateUI();
+}
+
+function next() { if (cur < TOTAL - 1) goTo(cur + 1); }
+function prev() { if (cur > 0) goTo(cur - 1); }
+
+function updateUI() {
+  document.getElementById('counter').textContent = `${cur + 1} / ${TOTAL}`;
+  document.getElementById('btn-prev').disabled = cur === 0;
+  document.getElementById('btn-next').disabled = cur === TOTAL - 1;
+  const pct = ((cur + 1) / TOTAL * 100).toFixed(1);
+  document.getElementById('progress').style.width = pct + '%';
+  document.querySelectorAll('.menu-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === cur);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown'  || e.key === 'PageDown') next();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp'    || e.key === 'PageUp')   prev();
+  if (e.key === 'Home') goTo(0);
+  if (e.key === 'End')  goTo(TOTAL - 1);
+});
+
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+}, {passive:true});
+
+// Init first slide active
+slides()[0].classList.add('active');
+updateUI();
+</script>
+</body>
+</html>
